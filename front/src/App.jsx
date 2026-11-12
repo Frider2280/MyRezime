@@ -1,4 +1,5 @@
 import Header from "./components/Header";
+import Hero from "./sections/Hero";
 
 function App() {
     return (
@@ -6,9 +7,7 @@ function App() {
             <Header />
 
             <main>
-                <section id="home">
-                    <h1>Моё портфолио</h1>
-                </section>
+                <Hero />
             </main>
         </>
     );

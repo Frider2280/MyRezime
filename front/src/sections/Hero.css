@@ -1,0 +1,35 @@
+.hero {
+    width: 100%;
+    padding-top: 80px;
+}
+
+.hero-container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+.hero-content {
+    text-align: left;
+}
+
+.hero-label {
+    letter-spacing: 6px;
+    font-size: 14px;
+    color: #bcb8d3;
+}
+
+h1 {
+    padding-top: 50px;
+    font-size: 80px;
+}
+
+p{
+    padding-top: 40px;
+    font-size: 20px;
+}
+
+.hero-buttons {
+    padding-top: 40px;
+}

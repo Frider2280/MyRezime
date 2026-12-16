@@ -5,7 +5,7 @@ function Header() {
         <header className="header">
             <div className="header-container">
                 <a href="#home" className="logo">
-                    PORTFOLID<span>.</span>
+                    PORTFOLIO<span>.</span>
                     </a>
 
                     <nav className="navigation">

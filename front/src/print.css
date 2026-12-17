@@ -1,0 +1,46 @@
+@page {size:A4;margin:13mm 15mm}
+@media print {
+  html:root {color-scheme:light;--bg:white;--muted:#353951;--ink:#181829;--accent:#5535a6;--line:#d6d6e5;font-size:10pt;scrollbar-gutter:auto}
+  body .container {width:100%;max-width:none}
+  header,.skip,.visual,.status,.actions,.preview,details,dialog,footer.container,.copy,svg,.email span {display:none!important}
+  .hero.container {display:block;min-height:0;padding:0 0 12pt}
+  .intro {width:100%}
+  .intro h1 {font-size:30pt;line-height:1.2;margin:0 0 2pt}
+  .intro h1 span {color:var(--ink);display:inline;background:none}
+  .intro .role {font-size:15pt;color:var(--accent)}
+  .intro .summary {font-size:10pt;max-width:none;margin-top:5pt}
+  .tech.container,.tech ul {display:flex;align-items:center}
+  .tech.container {padding:7pt 0;gap:18pt}
+  .tech h2 {margin:0;color:var(--accent);font-size:9pt}
+  .tech li {font-size:11pt;color:var(--ink)}
+  .block.container,.contact {padding:7pt 0}
+  .split,.contact .split,.cards {display:block}
+  main h2:not(#tech-title) {margin:0 0 6pt;font-size:16pt;color:var(--accent)}
+  main h3 {font-size:11pt}
+  .cards {margin:0}
+  .cards article,.card-content {display:block;padding:0;overflow:visible;background:none;border:0}
+  .cards article+article {margin-top:5pt}
+  .card-content p,.case p,.split p,.intro .summary {font-size:10pt;line-height:1.36;margin:2pt 0}
+  .tags {gap:10pt}
+  .tags li {color:#595a72;font-size:8pt;padding:0;background:none}
+  .timeline>div,.university {padding-left:0}
+  .timeline>div::before,.timeline>div::after {display:none}
+  .timeline>div:not(:last-child) {padding-bottom:6pt}
+  .split strong {line-height:1.35;font-size:10pt;color:var(--muted);margin:0}
+  .split p+p,.timeline h3+p {margin:2pt 0}
+  .contact {background:none;border:none}
+  .contact .location {line-height:1.3;margin:0 0 4pt;font-size:10pt}
+  .channels {display:flex;gap:18pt;align-items:center}
+  .channels>a,.channels>a:first-child,.email {min-height:0;font-size:10pt;color:var(--accent);border:0;text-decoration:underline}
+  .channels b {display:none}
+}
+@media print {
+  .bio,.motion,.project-links,.identity,.knot {display:none!important}
+  .tech.container {display:grid;grid-template-columns:auto 1fr;gap:4pt 12pt;border-top:1px solid var(--line)}
+  .tech .core,.tech .tools {gap:4pt 12pt;justify-content:start;margin:0}
+  .tech .tools li {background:none;border:none;padding:0;color:var(--accent);font-size:9pt}
+  .project-foot {margin:0}
+  .channels {gap:12pt}
+  .block.container,.contact {padding:6pt 0}
+  .hero.container {padding-bottom:8pt}
+}

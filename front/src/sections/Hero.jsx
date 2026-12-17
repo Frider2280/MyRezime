@@ -1,32 +1,25 @@
-import "./Hero.css";
+import { when } from '../template.jsx'
+import { Icon } from '../components/Icons.jsx'
 
-function Hero() {
-    return (
-        <section className="hero" id="home">
-            <div className="hero-container">
-                <div className="hero-content">
-                    <span className="hero-label">
-                        РАЗРАБОТКА • ТЕХНОЛОГИИ • ИДЕИ
-                    </span>
-                    <h1>
-                        Привет, я<br /> <span>разработчик</span>
-                    </h1>
-
-                    <p> Создаю веб-приложения и цифровые решения.
-                        <br />
-                        Работаю с Django, React и PostgreSQL.
-                    </p>
-
-                    <div className="hero-buttons">
-                        <a href="#projects">Смотреть проекты</a>
-                        <a href="#contacts">Связаться</a>
-                    </div>
-                </div>
-                <div className="hero-visual" aria-hidden="true">
-                </div>
-            </div>
-        </section>
-    );
+export default function Hero({ p }) {
+  return <section className="hero container" id="home" aria-labelledby="name">
+    <div className="intro">
+      {when(p.available, <div className="status"><i/>Открыт к предложениям</div>)}
+      <h1 id="name">{p.name} <span>{p.surname}</span></h1>
+      <p className="role">{p.role}</p>
+      <p className="summary">{p.intro}</p>
+      <div className="actions">
+        <a className="btn primary" href="#projects">Мои проекты <Icon name="down" size={19}/></a>
+        <a className="btn secondary" href={p.pdf} download><Icon name="download" size={18}/>Скачать резюме</a>
+      </div>
+    </div>
+    <div className="visual">
+      <picture>
+        <source media="(max-width: 700px)" srcSet="./knot-sm.webp" />
+        <img src="./knot.webp" width="1360" height="1360" alt="" fetchPriority="high"/>
+      </picture>
+      <canvas className="knot" width="640" height="640" aria-label="Объёмный узел. Поверните его мышью, пальцем или клавишами со стрелками."/>
+      <button className="motion" type="button" hidden aria-label="Приостановить анимацию"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path className="pause" d="M4 3h3v10H4zm5 0h3v10H9z"/><path className="play" d="M4 2l10 6-10 6z"/></svg></button>
+    </div>
+  </section>
 }
-
-export default Hero;

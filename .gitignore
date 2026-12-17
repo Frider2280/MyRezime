@@ -3,3 +3,7 @@ __pycache__/
 
 /back/.env
 
+.idea/
+*.sqlite3
+/back/staticfiles/
+/back/media/

@@ -1,48 +1,38 @@
-.header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    width: 100%;
-    background: rgba(11, 11, 23, 0.85);
-    backdrop-filter: blur(16px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+.skip {position:fixed;top:-150px;left:2rem;padding:10px;background:var(--bg);z-index:20}
+.skip:focus {top:12px}
+header {
+  position:sticky;top:0;z-index:10;
+  border-bottom:1px solid #ffffff15;
+  background:rgb(9 10 20 / 90%);backdrop-filter:blur(20px);
 }
-
-.header-container {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 24px 32px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 32px;
+.bar,.logo,nav,.contact-link,.menu {display:flex;align-items:center}
+.bar {justify-content:space-between;min-height:var(--bar)}
+.logo {font:800 27px/1 Manrope,Arial,sans-serif;letter-spacing:-1.6px}
+.logo span {color:#ab83ff;font-size:26px;font-weight:800;letter-spacing:-2px;margin:0 2px}
+nav {gap:clamp(20px,2.7vw,44px)}
+nav a {font-size:15px;position:relative;padding-block:12px;font-weight:600;color:#c5c6da}
+nav a:hover, nav a[aria-current] {color:white}
+nav a[aria-current]::after {
+  content:"";position:absolute;bottom:2px;left:0;right:0;
+  height:2px;background:#ab89ff;border-radius:5px;
 }
-
-.logo {
-    font-size: 22px;
-    font-weight: 800;
-    color: #ffffff;
-    text-decoration: none;
-    letter-spacing: 1px;
-}
-
-.logo span {
-    color: #a879ff;
-}
-
-.navigation {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-}
-
-.navigation a {
-    color: #bcbccf;
-    text-decoration: none;
-    font-size: 14px;
-    transition: color 0.2s ease;
-}
-
-.navigation a:hover {
-    color: #a879ff;
+.contact-link {border-radius:11px;border:1px solid #7960b1;gap:12px;padding:10px 19px;font-weight:700;font-size:15px}
+.contact-link svg {color:var(--accent)}
+.contact-link:hover {border-color:#b398ff;background:#a084f01a}
+.menu {width:44px;height:44px;justify-content:center}
+.menu[aria-expanded=true] svg:first-child,.menu[aria-expanded=false] svg:last-child {display:none}
+@media(max-width:860px){
+  .bar {flex-wrap:wrap;column-gap:12px}
+  .logo {font-size:23px}
+  .logo span {font-size:22px}
+  .contact-link {order:1;margin-left:auto;padding:8px 13px;font-size:14px;gap:7px}
+  .menu {order:2;margin-right:-8px}
+  nav {order:3;flex:0 0 100%;gap:8px 23px;flex-wrap:wrap;padding:6px 0 18px}
+  .menu:not([hidden])+nav {
+    position:absolute;top:100%;left:0;width:100%;padding:12px 5% 22px;
+    background:#101121;display:grid;box-shadow:0 14px 30px #0006;max-height:calc(100dvh - var(--bar));overflow:auto;
+  }
+  nav a[aria-current] {color:var(--accent)}
+  nav a[aria-current]::after {display:none}
+  header:has(.menu[hidden]) {position:relative}
 }

@@ -1,24 +1,21 @@
-import "./Header.css";
+import { Icon } from './Icons.jsx'
 
-function Header() {
-    return (
-        <header className="header">
-            <div className="header-container">
-                <a href="#home" className="logo">
-                    PORTFOLIO<span>.</span>
-                    </a>
+const links = [
+  ['about', 'Обо мне'], ['stack', 'Стек'], ['projects', 'Проекты'],
+  ['experience', 'Опыт'], ['education', 'Образование'],
+]
 
-                    <nav className="navigation">
-                        <a href="about">Обо мне</a>
-                        <a href="stack">Мой стек</a>
-                        <a href="education">образование</a>
-                        <a href="exp">Опыт работы</a>
-                        <a href="proj">Проекты</a>
-                        <a href="contacts">Контакты</a>
-                    </nav>
-            </div>
-        </header>
-        );
-    }
-
-export default Header;
+export default function Header({ p }) {
+  return <header>
+    <div className="container bar">
+      <a className="logo" href="#home" aria-label={p.name + " " + p.surname + ", в начало"}><span>&lt;</span>TG<span>/&gt;</span></a>
+      <button className="menu" aria-label="Меню" aria-controls="sections" aria-expanded="false" hidden>
+        <Icon name="menu" size={25} /><Icon name="close" size={25} />
+      </button>
+      <nav id="sections" aria-label="Разделы резюме">
+        {links.map(([id, title]) => <a key={id} href={'#' + id}>{title}</a>)}
+      </nav>
+      <a className="contact-link" href="#contacts">Связаться <Icon name="out" size={18}/></a>
+    </div>
+  </header>
+}

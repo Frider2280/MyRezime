@@ -7,5 +7,5 @@ class PortfolioAssets(WhiteNoiseMiddleware):
     def __init__(self, get_response):
         super().__init__(get_response)
         self.add_files(settings.DIST_ROOT / "assets", prefix="assets/")
-        for name in ("knot.webp", "knot-sm.webp", "favicon.svg", "Manrope-LICENSE.txt"):
+        for name in ("knot.webp", "knot-sm.webp", "favicon.svg", "icons.svg", "Manrope-LICENSE.txt"):
             self.add_file_to_dictionary("/" + name, str(settings.DIST_ROOT / name))

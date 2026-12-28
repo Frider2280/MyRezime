@@ -94,7 +94,7 @@ def export_site(request):
         for source in settings.DIST_ROOT.rglob("*"):
             rel = source.relative_to(settings.DIST_ROOT)
             if source.is_file() and (rel.parts[0] == "assets" or rel.as_posix() in {
-                    "knot.webp", "knot-sm.webp", "favicon.svg", "Manrope-LICENSE.txt"}):
+                    "knot.webp", "knot-sm.webp", "favicon.svg", "icons.svg", "Manrope-LICENSE.txt"}):
                 archive.write(source, rel.as_posix())
         for name in (photo, CV):
             if name:

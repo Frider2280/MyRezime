@@ -1,6 +1,6 @@
 import { withPreview } from './browser.mjs'
 import assert from 'node:assert/strict'
-import { profile, tools } from '../src/profile.js'
+import { profile, projects, tools } from '../src/profile.js'
 await withPreview(async (browser, origin)=>{
   const page=await browser.newPage({viewport:{width:1366,height:850}, reducedMotion:'no-preference'})
   page.setDefaultTimeout(7500)
@@ -23,7 +23,7 @@ await withPreview(async (browser, origin)=>{
   await page.locator('.portrait').evaluate(e=>e.decode())
   assert.deepEqual(await page.locator('.tools li').allTextContents(),tools)
   assert.equal(await page.getAttribute('.identity a','href'),profile.github)
-  assert.equal(await page.locator('.project-links a').count(),3)
+  assert.equal(await page.locator('.project-links a').count(), projects.reduce((total, project) => total + (project.links?.length ?? 0), 0))
   for(const a of await page.locator('.project-links a').all()) await a.click({trial:true})
   await page.evaluate(()=>document.querySelector('canvas').getContext('webgl').getExtension('WEBGL_lose_context').loseContext())
   await page.waitForSelector('.visual:not(.ready) picture img')

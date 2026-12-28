@@ -57,17 +57,16 @@ class EditorTests(TestCase):
         self.assertContains(self.client.get("/admin/about/profile/", secure=True), "/admin/export/")
         self.edit(goal="Пример <script>1</script>", available="", github="")
         Skill.objects.filter(title="Ollama").update(published=False)
-        Project.objects.filter(style="services").update(published=False)
+        Project.objects.filter(style="code").update(published=False)
         Skill.objects.create(group="tools", position=0, title="FastAPI")
         Project.objects.create(title="Новый проект", position=0, tags="A, B", work="a\nb", task="Тест", summary="Сайт")
         live = self.client.get("/", secure=True).content.decode()
         self.assertEqual(self.client.get("/index.html", secure=True).content.decode(), live)
         self.assertIn("Пример &lt;script&gt;1&lt;/script&gt;", live)
-        self.assertIn("https://ksu-nou.ru/", live)
-        self.assertIn("https://gteip.ru/", live)
-        self.assertLess(live.index("Новый проект"), live.index("ИИ-ассистент для абитуриентов"))
+        self.assertIn("Анализ отзывов", live)
+        self.assertLess(live.index("Новый проект"), live.index("Анализ отзывов"))
         self.assertLess(live.index("FastAPI"), live.index(">RAG<"))
-        for item in ("intcyber.ru", "Открыт к предложениям", "github.com/", ">Ollama<"):
+        for item in ("Личный сайт-портфолио", "Открыт к предложениям", "github.com/", ">Ollama<"):
             self.assertNotIn(item, live)
         with self.export() as archive:
             self.assertEqual(live, archive.read("index.html").decode())

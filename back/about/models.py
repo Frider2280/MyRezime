@@ -96,6 +96,17 @@ class Experience(Entry):
         verbose_name_plural = "Опыт работы"
 
 
+class Direction(Entry):
+    icon = models.CharField("Иллюстрация", max_length=12, default="code", choices=[
+        ("messages", "Диалог"), ("database", "Данные"), ("layout", "Интерфейс"), ("code", "Код")])
+    summary = models.TextField("Описание направления")
+    tags = models.CharField("Технологии через запятую", max_length=300)
+
+    class Meta(Entry.Meta):
+        verbose_name = "направление разработки"
+        verbose_name_plural = "Направления разработки"
+
+
 class Project(Entry):
     style = models.CharField("Иллюстрация", max_length=12, default="code", choices=[
         ("chat", "Чат приёмной комиссии"), ("services", "Заявка на разработку"),

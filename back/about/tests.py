@@ -8,7 +8,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.forms.models import model_to_dict
 from PIL import Image
 
-from .models import Profile, Project, Skill, ProjectLink, check_pdf, check_photo
+from .models import Direction, Profile, Project, Skill, ProjectLink, check_pdf, check_photo
 from django.test import TestCase
 from django.conf import settings
 
@@ -73,6 +73,19 @@ class EditorTests(TestCase):
             self.assertSetEqual(set(archive.namelist()), {
                 p.relative_to(settings.DIST_ROOT).as_posix() for p in settings.DIST_ROOT.rglob("*") if p.is_file()
             })
+
+    def test_directions(self):
+        reply = self.client.get("/", secure=True)
+        self.assertContains(reply, "Направления разработки")
+        self.assertContains(reply, "RAG и базы знаний")
+        self.assertContains(self.client.get("/admin/about/direction/", secure=True), "ИИ-ассистенты")
+        Direction.objects.filter(title="RAG и базы знаний").update(published=False)
+        self.assertNotContains(self.client.get("/", secure=True), "RAG и базы знаний")
+        with self.export() as archive:
+            self.assertNotIn("RAG и базы знаний", archive.read("index.html").decode())
+        Direction.objects.all().update(published=False)
+        self.assertNotContains(self.client.get("/", secure=True), 'id="directions"')
+        self.assertNotContains(self.client.get("/", secure=True), 'href="#directions"')
 
     def test_files(self):
         with TemporaryDirectory() as tmp, self.settings(MEDIA_ROOT=tmp):

@@ -11,6 +11,27 @@ export const profile = {
   intro: 'Разрабатываю ИИ-ассистентов и веб-приложения. Работаю с языковыми моделями, поиском по тексту и интеграцией AI-сервисов.',
 }
 
+export const directions = [
+  {
+    icon: 'messages',
+    title: 'ИИ-ассистенты',
+    summary: 'Разработка диалоговых систем на основе языковых моделей.',
+    tags: ['Python', 'LLM', 'Django'],
+  },
+  {
+    icon: 'database',
+    title: 'RAG и базы знаний',
+    summary: 'Семантический поиск, обработка документов и генерация ответов.',
+    tags: ['RAG', 'pgvector', 'NLP'],
+  },
+  {
+    icon: 'layout',
+    title: 'Веб-приложения для AI',
+    summary: 'Разработка интерфейсов, серверной части и интеграция AI-сервисов.',
+    tags: ['Django', 'React', 'REST API'],
+  },
+]
+
 export const projects = [
   {
     id: 'reviews',

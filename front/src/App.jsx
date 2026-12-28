@@ -4,6 +4,7 @@ import { each, when, choose } from './template.jsx'
 import Header from './components/Header.jsx'
 import Hero from './sections/Hero.jsx'
 import Projects from './sections/Projects.jsx'
+import Directions from './sections/Directions.jsx'
 
 const icons = Object.fromEntries([siPython, siDjango, siReact, siNextdotjs, siPostgresql, siGit].map(icon => [icon.title, <Brand key={icon.title} icon={icon}/>]))
 const external = { target: '_blank', rel: 'noopener noreferrer' }
@@ -11,7 +12,7 @@ const external = { target: '_blank', rel: 'noopener noreferrer' }
 export default function App({ data, p }) {
   return <>
     <a className="skip" href="#home">К содержанию</a>
-    <Header p={p}/>
+    <Header p={p} directions={data.directions}/>
     <main>
       <Hero p={p}/>
       <section id="about" className="container block split bio">
@@ -36,6 +37,7 @@ export default function App({ data, p }) {
         <ul className="core">{each(data.core,'skill',name => <li>{choose(name, icons)}{name}</li>,true)}</ul>
         <ul className="tools">{each(data.tools,'tool',name => <li>{name}</li>,true)}</ul>
       </section>
+      {when(data.directions, <Directions directions={data.directions}/>)}
       <Projects projects={data.projects}/>
       <section className="container block split" id="experience">
         <h2>Опыт работы</h2>

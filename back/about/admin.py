@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Experience, Profile, Project, ProjectLink, Skill
+from .models import Direction, Experience, Profile, Project, ProjectLink, Skill
 
 admin.site.site_header = "Сайт Тимофея Гребнева"
 admin.site.site_title = "Резюме"
@@ -49,3 +49,4 @@ class SkillAdmin(OrderedAdmin):
 
 
 admin.site.register(Experience, OrderedAdmin)
+admin.site.register(Direction, OrderedAdmin)

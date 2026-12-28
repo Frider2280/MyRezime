@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { withPreview } from './browser.mjs'
-import { profile, projects } from '../src/profile.js'
+import { profile, directions, projects } from '../src/profile.js'
 
 await withPreview(async (browser, origin) => {
   const errors = []
@@ -12,7 +12,9 @@ await withPreview(async (browser, origin) => {
     await page.goto(origin)
     await page.evaluate(() => document.fonts.ready)
     assert.equal(await page.locator('h1').count(), 1)
-    assert.equal(await page.locator('article').count(), projects.length)
+    assert.equal(await page.locator('#projects article').count(), projects.length)
+    assert.deepEqual(await page.locator('#directions h3').allTextContents(), directions.map(direction => direction.title))
+    assert.ok(await page.locator('#directions .direction-card').count() === directions.length)
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     assert.ok(await page.evaluate(() => [...document.images].filter(img=>img.loading!=='lazy').every(img => img.naturalWidth > 0)))
     assert.ok(await page.evaluate(() => [...document.querySelectorAll('a[href^="#"]')].every(a => document.querySelector(a.hash))))
@@ -26,6 +28,9 @@ await withPreview(async (browser, origin) => {
       await page.keyboard.press('Escape')
       await page.click('.menu')
     }
+    await page.click('nav a[href="#directions"]')
+    assert.ok(page.url().endsWith('#directions'))
+    if (width <= 860) await page.click('.menu')
     await page.click('nav a[href="#projects"]')
     assert.ok(page.url().endsWith('#projects'))
     assert.ok(await page.evaluate(() => document.querySelector('#project-title').getBoundingClientRect().top > 60))

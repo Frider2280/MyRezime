@@ -11,7 +11,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 from PIL import Image
 
-from .models import Experience, FORMATS, Profile, Project, Skill
+from .models import Direction, Experience, FORMATS, Profile, Project, Skill
 
 CV = "Timofey-Grebnev-CV.pdf"
 PORTRAIT = "timofey.webp"
@@ -33,10 +33,15 @@ def split_items(text, sep):
 def page(profile, photo):
     person = model_to_dict(profile, exclude=["photo", "pdf"])
     person.update(photo="./" + photo if photo else "", pdf="./" + CV)
-    site = {"core": [], "tools": [], "projects": [],
+    site = {"core": [], "tools": [], "projects": [], "directions": [],
             "experience": Experience.objects.filter(published=True)}
     for skill in Skill.objects.filter(published=True):
         site[skill.group].append(skill.title)
+    for direction in Direction.objects.filter(published=True):
+        site["directions"].append({
+            "icon": direction.icon, "title": direction.title, "summary": direction.summary,
+            "tags": split_items(direction.tags, ","),
+        })
     for project in Project.objects.filter(published=True).prefetch_related("links"):
         site["projects"].append({
             "id": project.style, "title": project.title, "summary": project.summary,

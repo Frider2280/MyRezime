@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { render } from '../.ssr/render.js'
-import { profile, projects, experience, core, tools } from '../src/profile.js'
+import { profile, directions, projects, experience, core, tools } from '../src/profile.js'
 const base = '../back/about/'
 await mkdir(base + 'templates/about', {recursive:true})
 const html = (await readFile('dist/index.html','utf8'))
@@ -9,4 +9,4 @@ const html = (await readFile('dist/index.html','utf8'))
   .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]+"/g, '$1{{ person.intro }}"')
   .replace(/(<meta property="og:title" content=")[^"]+"/, '$1{{ person.name }} {{ person.surname }} — {{ person.role }}"')
 await writeFile(base+'templates/about/portfolio.html',html)
-await writeFile(base+'initial.json',JSON.stringify({profile,projects,experience,core,tools},null,2)+'\n')
+await writeFile(base+'initial.json',JSON.stringify({profile,directions,projects,experience,core,tools},null,2)+'\n')
